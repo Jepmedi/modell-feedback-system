@@ -4,7 +4,7 @@
 # Syntaxprüfung – 100% Python-Regeln, KEIN KI
 # Jede Regel ist eine eigene Funktion → leicht erweiterbar
 # =============================================================================
-
+#Anfang sprint 3
 import json
 
 
@@ -254,3 +254,4 @@ def _load_list(value) -> list:
         return result if isinstance(result, list) else []
     except (json.JSONDecodeError, TypeError):
         return []
+    #ende sprint 3
