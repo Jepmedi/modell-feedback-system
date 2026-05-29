@@ -8,7 +8,7 @@ import mysql.connector       # MySQL-Treiber für Python
 from mysql.connector import Error
 import os
 from dotenv import load_dotenv
-
+#start sprint 1
 # .env-Datei laden (MYSQL_HOST, MYSQL_USER, MYSQL_PASSWORD, MYSQL_DATABASE)
 load_dotenv()
 
@@ -102,3 +102,4 @@ def init_db():
     cursor.close()
     conn.close()
     print("[DB] Datenbank erfolgreich initialisiert.")
+    #Ende sprint 1
