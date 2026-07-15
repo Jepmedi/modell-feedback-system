@@ -6,6 +6,7 @@
 # =============================================================================
 #Anfang sprint 3
 import json
+from analyzer.matching import find_best_match
 
 
 def check_syntax(parsed: dict, exercise: dict) -> dict:
@@ -44,8 +45,8 @@ def check_syntax(parsed: dict, exercise: dict) -> dict:
     _rule_unique_ids          (nodes,                        errors, checked_rules)
     _rule_non_empty_labels    (nodes,                        errors, checked_rules)
     _rule_valid_edges         (nodes, edges,                 errors, checked_rules)
-    _rule_required_classes    (nodes, required_classes,      errors, checked_rules)
-    _rule_required_attributes (nodes, required_attributes,   errors, checked_rules)
+    _rule_required_classes    (nodes, required_classes,      errors, warnings, checked_rules)
+    _rule_required_attributes (nodes, required_attributes,   errors, warnings, checked_rules)
     _rule_warnings            (nodes, edges,                 warnings)
 
     return {
@@ -172,47 +173,62 @@ def _rule_valid_edges(nodes, edges, errors, checked_rules):
             })
 
 
-def _rule_required_classes(nodes, required_classes, errors, checked_rules):
+def _rule_required_classes(nodes, required_classes, errors, warnings, checked_rules):
     """
     Regel : Alle vom Professor vorgeschriebenen Klassen müssen vorhanden sein.
+    Toleriert Tippfehler (find_best_match) - bei einer nahen, aber nicht
+    exakten Übereinstimmung gibt es nur einen Hinweis, keinen Fehler.
     """
     checked_rules.append("required_classes")
 
     if not required_classes:
         return
 
-    existing = [n.get("label", "").lower() for n in nodes if n.get("type") == "class"]
+    existing = [n.get("label", "") for n in nodes if n.get("type") == "class"]
 
     for req in required_classes:
-        if req.lower() not in existing:
+        match, ratio = find_best_match(req, existing)
+        if match is None:
             errors.append({
                 "element": req,
                 "rule":    "required_classes",
                 "message": f"Pflichtklasse '{req}' fehlt im Modell.",
             })
+        elif match.lower() != req.lower():
+            warnings.append(
+                f"Klasse '{req}' erwartet - '{match}' gefunden. Bitte Schreibweise prüfen."
+            )
 
 
-def _rule_required_attributes(nodes, required_attributes, errors, checked_rules):
+def _rule_required_attributes(nodes, required_attributes, errors, warnings, checked_rules):
     """
     Regel : Alle vom Professor vorgeschriebenen Attribute müssen vorhanden sein.
+    Toleriert Tippfehler (find_best_match) - bei einer nahen, aber nicht
+    exakten Übereinstimmung gibt es nur einen Hinweis, keinen Fehler.
     """
     checked_rules.append("required_attributes")
 
     if not required_attributes:
         return
 
-    all_attrs = []
-    for node in nodes:
-        for attr in node.get("attributes", []):
-            all_attrs.append(attr.get("name", "").lower())
+    all_attrs = [
+        attr.get("name", "")
+        for node in nodes
+        for attr in node.get("attributes", [])
+    ]
 
     for req in required_attributes:
-        if req.lower() not in all_attrs:
+        match, ratio = find_best_match(req, all_attrs)
+        if match is None:
             errors.append({
                 "element": req,
                 "rule":    "required_attributes",
                 "message": f"Pflichtattribut '{req}' fehlt im Modell.",
             })
+        elif match.lower() != req.lower():
+            warnings.append(
+                f"Attribut '{req}' erwartet - '{match}' gefunden. Bitte Schreibweise prüfen."
+            )
 
 
 def _rule_warnings(nodes, edges, warnings):

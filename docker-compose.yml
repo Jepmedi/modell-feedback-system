@@ -1,0 +1,60 @@
+# =============================================================================
+# docker-compose.yml
+# Startet das gesamte Projekt: Flask-App + eigene MariaDB (unabhängig von
+# einer lokalen XAMPP-Installation, damit das Projekt bei jedem ohne
+# zusätzliche Installation läuft).
+#
+# Voraussetzung: eine .env-Datei im Projektordner mit mindestens
+#   GROQ_API_KEY=...
+# (wird automatisch von docker compose eingelesen).
+#
+# Start : docker compose up --build
+# =============================================================================
+
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: projekt4_root_pw
+      MYSQL_DATABASE: projekt4
+    ports:
+      - "3307:3306"  # 3307 statt 3306, um Konflikt mit lokalem XAMPP zu vermeiden
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pprojekt4_root_pw"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: projekt4_root_pw
+    ports:
+      - "8081:80"  # 8081 statt 80, um Konflikt mit lokalem XAMPP-Apache zu vermeiden
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: db
+      MYSQL_USER: root
+      MYSQL_PASSWORD: projekt4_root_pw
+      MYSQL_DATABASE: projekt4
+      GROQ_API_KEY: ${GROQ_API_KEY}
+    ports:
+      - "5000:5000"
+
+volumes:
+  db_data:

@@ -6,11 +6,17 @@
 # =============================================================================
 #Anfang sprint 2
 import xml.etree.ElementTree as ET  # Python-Standardbibliothek für XML
+from analyzer.mxgraph_adapter import is_mxgraph_format, convert_to_simple_xml
 
 
 def parse_xml(xml_string: str) -> dict:
     """
     Liest einen XML-String ein und wandelt ihn in JSON um.
+
+    Akzeptiert sowohl das einfache <model>-Format als auch das
+    Cell-basierte GraphDataModel-Format (Gruppe-3-Werkzeug) - letzteres
+    wird zuerst über analyzer/mxgraph_adapter.py konvertiert
+    (Adapter-Pattern, siehe Pflichtenheft Abschnitt 6).
 
     Parameter:
         xml_string (str) : das XML-Modell des Studierenden als Text
@@ -19,6 +25,9 @@ def parse_xml(xml_string: str) -> dict:
         Erfolg  → { "model_type", "nodes", "edges", "metadata" }
         Fehler  → { "error": "Fehlerbeschreibung" }
     """
+
+    if is_mxgraph_format(xml_string):
+        xml_string = convert_to_simple_xml(xml_string)
 
     # ------------------------------------------------------------------
     # XML einlesen – bei ungültigem XML sofort Fehler zurückgeben

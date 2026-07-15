@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>API Tester – Projekt 4</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: monospace; background: #242020e6; color: #d4d4d4; padding: 20px; }
+        h1 { color: #569cd6; margin-bottom: 20px; font-size: 20px; }
+        h2 { color: #4ec9b0; margin: 20px 0 10px; font-size: 15px; }
+        .card { background: #252526; border: 1px solid #3e3e42; border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+        label { color: #9cdcfe; font-size: 12px; display: block; margin-bottom: 4px; }
+        input, textarea { width: 100%; background: #1e1e1e; border: 1px solid #3e3e42; color: #d4d4d4;
+            padding: 8px; border-radius: 4px; font-family: monospace; font-size: 13px; margin-bottom: 10px; }
+        textarea { resize: vertical; }
+        button { background: #0e639c; color: white; border: none; padding: 8px 18px;
+            border-radius: 4px; cursor: pointer; font-size: 13px; margin-right: 8px; }
+        button:hover { background: #1177bb; }
+        button.danger { background: #8b0000; }
+        button.danger:hover { background: #a00000; }
+        .result { background: #1e1e1e; border: 1px solid #3e3e42; border-radius: 4px;
+            padding: 12px; margin-top: 10px; font-size: 12px; white-space: pre-wrap; max-height: 300px; overflow-y: auto; }
+        .ok   { border-left: 3px solid #4ec9b0; }
+        .err  { border-left: 3px solid #f44747; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .badge { display: inline-block; background: #0e639c; color: white; font-size: 10px;
+            padding: 2px 6px; border-radius: 3px; margin-right: 6px; }
+        hr { border: none; border-top: 1px solid #3e3e42; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+<h1>🔧 API Tester – Projekt 4</h1>
+<p style="color:#808080; font-size:12px; margin-bottom:20px;">Backend : http://localhost:5000</p>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- TEST 1 – GET /api/exercises                            -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="card">
+    <h2><span class="badge">GET</span>/api/exercises — Liste aller Aufgaben</h2>
+    <button onclick="getExercises()">Aufgaben laden</button>
+    <div id="result-get" class="result" style="display:none"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- TEST 2 – POST /api/exercises                           -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="card">
+    <h2><span class="badge">POST</span>/api/exercises — Neue Aufgabe erstellen</h2>
+    <div class="grid">
+        <div>
+            <label>Titel *</label>
+            <input id="ex-title" value="Studentenverwaltung" />
+            <label>Beschreibung *</label>
+            <textarea id="ex-desc" rows="3">Modelliere Studenten und Kurse. Ein Student hat eine Matrikelnummer und einen Namen. Ein Kurs hat einen Kurstitel.</textarea>
+            <label>Mindestpunktzahl</label>
+            <input id="ex-score" type="number" value="70" />
+        </div>
+        <div>
+            <label>Pflichtklassen (kommagetrennt)</label>
+            <input id="ex-classes" value="Student, Kurs" />
+            <label>Pflichtattribute (kommagetrennt)</label>
+            <input id="ex-attrs" value="matrikelnummer, kurstitel" />
+            <label>Referenz-XML (optional)</label>
+            <textarea id="ex-ref" rows="3">&lt;model type="UML-Klassendiagramm"&gt;
+  &lt;nodes&gt;
+    &lt;node id="1" label="Student" type="class"&gt;
+      &lt;attribute name="matrikelnummer" type="int"/&gt;
+      &lt;attribute name="name" type="String"/&gt;
+    &lt;/node&gt;
+    &lt;node id="2" label="Kurs" type="class"&gt;
+      &lt;attribute name="kurstitel" type="String"/&gt;
+    &lt;/node&gt;
+  &lt;/nodes&gt;
+  &lt;edges&gt;
+    &lt;edge from="1" to="2" type="association" label="belegt" multiplicity_from="*" multiplicity_to="*"/&gt;
+  &lt;/edges&gt;
+&lt;/model&gt;</textarea>
+        </div>
+    </div>
+    <button onclick="createExercise()">Aufgabe erstellen</button>
+    <div id="result-post" class="result" style="display:none"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- TEST 3 – POST /api/submit                              -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="card">
+    <h2><span class="badge">POST</span>/api/submit — XML einreichen (Pipeline testen)</h2>
+    <div class="grid">
+        <div>
+            <label>Aufgabe ID</label>
+            <input id="sub-exercise-id" type="number" value="1" />
+            <label>Studierendenname</label>
+            <input id="sub-name" value="Max Mustermann" />
+        </div>
+        <div>
+            <label>XML-Modell des Studierenden</label>
+            <textarea id="sub-xml" rows="8"><model type="UML-Klassendiagramm">
+  <nodes>
+    <node id="1" label="Student" type="class">
+      <attribute name="matrikelnummer" type="int"/>
+      <attribute name="name" type="String"/>
+    </node>
+    <node id="2" label="Kurs" type="class">
+      <attribute name="kurstitel" type="String"/>
+    </node>
+  </nodes>
+  <edges>
+    <edge from="1" to="2" type="association" label="belegt"
+          multiplicity_from="*" multiplicity_to="*"/>
+  </edges>
+</model></textarea>
+        </div>
+    </div>
+    <button onclick="submitModel()">Pipeline starten ▶</button>
+    <div id="result-submit" class="result" style="display:none"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- TEST 4 – DELETE /api/exercises/:id                     -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="card">
+    <h2><span class="badge" style="background:#8b0000">DELETE</span>/api/exercises/:id — Aufgabe löschen</h2>
+    <label>Aufgabe ID</label>
+    <input id="del-id" type="number" value="1" style="width:100px" />
+    <button class="danger" onclick="deleteExercise()">Löschen</button>
+    <div id="result-delete" class="result" style="display:none"></div>
+</div>
+
+
+<script>
+const BASE = "http://localhost:5000";
+
+// ── Hilfsfunktion : Ergebnis anzeigen
+function showResult(id, data, isError = false) {
+    const el = document.getElementById(id);
+    el.style.display = "block";
+    el.className = "result " + (isError ? "err" : "ok");
+    el.textContent = JSON.stringify(data, null, 2);
+}
+
+// ── TEST 1 : GET /api/exercises
+async function getExercises() {
+    try {
+        const res  = await fetch(`${BASE}/api/exercises`);
+        const data = await res.json();
+        showResult("result-get", data, !res.ok);
+    } catch (e) {
+        showResult("result-get", { error: e.message }, true);
+    }
+}
+
+// ── TEST 2 : POST /api/exercises
+async function createExercise() {
+    const classes = document.getElementById("ex-classes").value
+        .split(",").map(s => s.trim()).filter(Boolean);
+    const attrs = document.getElementById("ex-attrs").value
+        .split(",").map(s => s.trim()).filter(Boolean);
+
+    // HTML entities im Referenz-XML zurückwandeln
+    const refRaw = document.getElementById("ex-ref").value;
+    const parser = new DOMParser();
+    const doc    = parser.parseFromString(`<x>${refRaw}</x>`, "text/html");
+    const refXml = doc.documentElement.textContent;
+
+    const body = {
+        title:               document.getElementById("ex-title").value,
+        description:         document.getElementById("ex-desc").value,
+        passing_score:       parseInt(document.getElementById("ex-score").value),
+        required_classes:    classes,
+        required_attributes: attrs,
+        reference_xml:       refXml,
+    };
+
+    try {
+        const res  = await fetch(`${BASE}/api/exercises`, {
+            method:  "POST",
+            headers: { "Content-Type": "application/json" },
+            body:    JSON.stringify(body),
+        });
+        const data = await res.json();
+        showResult("result-post", data, !res.ok);
+
+        // ID automatisch in die anderen Felder übernehmen
+        if (data.id) {
+            document.getElementById("sub-exercise-id").value = data.id;
+            document.getElementById("del-id").value          = data.id;
+        }
+    } catch (e) {
+        showResult("result-post", { error: e.message }, true);
+    }
+}
+
+// ── TEST 3 : POST /api/submit
+async function submitModel() {
+    const body = {
+        exercise_id:   parseInt(document.getElementById("sub-exercise-id").value),
+        student_name:  document.getElementById("sub-name").value,
+        submitted_xml: document.getElementById("sub-xml").value,
+    };
+
+    try {
+        const res  = await fetch(`${BASE}/api/submit`, {
+            method:  "POST",
+            headers: { "Content-Type": "application/json" },
+            body:    JSON.stringify(body),
+        });
+        const data = await res.json();
+        showResult("result-submit", data, !res.ok);
+    } catch (e) {
+        showResult("result-submit", { error: e.message }, true);
+    }
+}
+
+// ── TEST 4 : DELETE /api/exercises/:id
+async function deleteExercise() {
+    const id = document.getElementById("del-id").value;
+    try {
+        const res  = await fetch(`${BASE}/api/exercises/${id}`, { method: "DELETE" });
+        const data = await res.json();
+        showResult("result-delete", data, !res.ok);
+    } catch (e) {
+        showResult("result-delete", { error: e.message }, true);
+    }
+}
+</script>
+
+</body>
+</html>

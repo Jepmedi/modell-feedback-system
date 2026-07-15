@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modell-Bewertung – Studierende</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>Modell-Bewertung</h1>
+  <nav>
+    <a href="/">Studierende</a>
+    <a href="/professor">Professor</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Identität -->
+  <section class="card">
+    <h2>1. Wer bist du?</h2>
+    <div class="row">
+      <div>
+        <label for="matrikelnummer">Matrikelnummer</label>
+        <input type="text" id="matrikelnummer" placeholder="z.B. 123456">
+      </div>
+      <div>
+        <label for="student-name">Name</label>
+        <input type="text" id="student-name" placeholder="Vorname Nachname">
+      </div>
+    </div>
+    <p class="hint">Wird lokal in deinem Browser gespeichert, damit du es nicht jedes Mal eingeben musst.</p>
+  </section>
+
+  <!-- Aufgabe wählen -->
+  <section class="card">
+    <h2>2. Aufgabe wählen</h2>
+    <label for="exercise-select">Aufgabe</label>
+    <select id="exercise-select">
+      <option value="">-- Aufgabe laden... --</option>
+    </select>
+    <div id="exercise-description" class="muted hidden"></div>
+  </section>
+
+  <!-- Modell einreichen -->
+  <section class="card">
+    <h2>3. Modell einreichen</h2>
+    <label for="xml-file">XML-Datei laden (optional)</label>
+    <input type="file" id="xml-file" accept=".xml">
+    <label for="xml-input">Oder XML einfügen</label>
+    <textarea id="xml-input" rows="12" placeholder="&lt;model type=&quot;UML-Klassendiagramm&quot;&gt;...&lt;/model&gt;"></textarea>
+    <button id="submit-btn">Einreichen</button>
+    <span id="submit-status" class="muted hidden"></span>
+  </section>
+
+  <!-- Ergebnis -->
+  <section class="card hidden" id="result-card">
+    <h2>Ergebnis</h2>
+    <div id="error-box" class="error-box hidden"></div>
+
+    <div class="result-header">
+      <div id="score-badge" class="score-badge">–</div>
+      <div class="status">
+        <div id="pass-status"></div>
+        <div class="muted">Bestehensgrenze: <span id="passing-score"></span>/100</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:20px;">Bewertungsraster</h3>
+    <table class="rubric" id="rubric-table">
+      <thead>
+        <tr><th>Kriterium</th><th>Niveau</th><th>%</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h3 style="margin-top:20px;">Feedback</h3>
+    <div class="feedback-block">
+      <h3>Zusammenfassung</h3>
+      <p id="fb-summary"></p>
+    </div>
+    <div class="feedback-block">
+      <h3>Positives</h3>
+      <p id="fb-positive"></p>
+    </div>
+    <div class="feedback-block">
+      <h3>Syntax</h3>
+      <p id="fb-syntax"></p>
+    </div>
+    <div class="feedback-block">
+      <h3>Inhaltliche Hinweise</h3>
+      <p id="fb-semantic"></p>
+    </div>
+    <div class="feedback-block">
+      <h3>Nächste Schritte</h3>
+      <p id="fb-next"></p>
+    </div>
+  </section>
+
+  <!-- Verlauf -->
+  <section class="card hidden" id="history-card">
+    <h2>Bisherige Einreichungen (diese Aufgabe)</h2>
+    <ul class="submission-list" id="history-list"></ul>
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='student.js') }}"></script>
+</body>
+</html>

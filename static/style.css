@@ -1,0 +1,193 @@
+/* =============================================================================
+   static/style.css
+   Gemeinsames, einfaches Styling für Studierenden- und Professoren-Seite.
+   ============================================================================= */
+
+:root {
+  --bg:        #f4f6f8;
+  --card:      #ffffff;
+  --border:    #dde2e7;
+  --text:      #1f2933;
+  --muted:     #6b7280;
+  --accent:    #2563eb;
+  --accent-dk: #1d4ed8;
+  --good:      #16a34a;
+  --warn:      #d97706;
+  --bad:       #dc2626;
+  --radius:    8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+header.topbar {
+  background: var(--accent);
+  color: white;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header.topbar h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+header.topbar nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 16px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+header.topbar nav a:hover { opacity: 1; text-decoration: underline; }
+
+main {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px 60px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 16px;
+  color: var(--accent-dk);
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--muted);
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  margin-bottom: 14px;
+  background: #fff;
+  color: var(--text);
+}
+
+textarea { resize: vertical; font-family: "Consolas", monospace; font-size: 13px; }
+
+.row { display: flex; gap: 16px; flex-wrap: wrap; }
+.row > div { flex: 1; min-width: 200px; }
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+button:hover { background: var(--accent-dk); }
+button.secondary { background: #e5e7eb; color: var(--text); }
+button.secondary:hover { background: #d1d5db; }
+button.danger { background: var(--bad); }
+button.danger:hover { background: #b91c1c; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.hint { font-size: 12px; color: var(--muted); margin-top: -8px; margin-bottom: 14px; }
+
+.hidden { display: none !important; }
+
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  font-size: 26px;
+  font-weight: 700;
+  color: white;
+  background: var(--muted);
+}
+.score-badge.good { background: var(--good); }
+.score-badge.warn { background: var(--warn); }
+.score-badge.bad  { background: var(--bad); }
+
+.result-header { display: flex; align-items: center; gap: 20px; }
+.result-header .status { font-size: 15px; }
+.result-header .status .pass { color: var(--good); font-weight: 600; }
+.result-header .status .fail { color: var(--bad); font-weight: 600; }
+
+table.rubric { width: 100%; border-collapse: collapse; margin-top: 10px; }
+table.rubric th, table.rubric td {
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+table.rubric th { color: var(--muted); font-weight: 600; }
+
+.niveau { padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.niveau.good { background: #dcfce7; color: var(--good); }
+.niveau.mid  { background: #fef3c7; color: var(--warn); }
+.niveau.bad  { background: #fee2e2; color: var(--bad); }
+
+.feedback-block { margin-bottom: 14px; }
+.feedback-block h3 { font-size: 13px; margin: 0 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.feedback-block p { margin: 0; }
+
+.exercise-list, .submission-list { list-style: none; padding: 0; margin: 0; }
+.exercise-list li, .submission-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.exercise-list li:last-child, .submission-list li:last-child { border-bottom: none; }
+
+.muted { color: var(--muted); font-size: 13px; }
+
+.error-box {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: var(--bad);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

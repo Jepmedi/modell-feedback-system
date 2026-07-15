@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.git/
+.claude/
+.env
+venv/
+postman/
+.postman/
+TestAPI.html
+kmean.html
