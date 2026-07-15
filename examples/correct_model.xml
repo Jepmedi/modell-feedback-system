@@ -1,0 +1,15 @@
+<model type="UML-Klassendiagramm">
+  <nodes>
+    <node id="1" label="Student" type="class">
+      <attribute name="matrikelnummer" type="int"/>
+      <attribute name="name" type="String"/>
+    </node>
+    <node id="2" label="Kurs" type="class">
+      <attribute name="kursname" type="String"/>
+    </node>
+  </nodes>
+  <edges>
+    <edge from="1" to="2" type="association" label="belegt"
+          multiplicity_from="1" multiplicity_to="*"/>
+  </edges>
+</model>

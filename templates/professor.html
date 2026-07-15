@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modell-Bewertung – Professor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>Modell-Bewertung</h1>
+  <nav>
+    <a href="/">Studierende</a>
+    <a href="/professor">Professor</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>Neue Aufgabe erstellen</h2>
+    <div id="create-error" class="error-box hidden"></div>
+
+    <label for="ex-title">Titel</label>
+    <input type="text" id="ex-title" placeholder="z.B. Studentenverwaltung">
+
+    <label for="ex-description">Beschreibung</label>
+    <textarea id="ex-description" rows="4" placeholder="Aufgabenstellung für die Studierenden..."></textarea>
+
+    <label for="ex-reference-xml">Referenz-XML (Musterlösung)</label>
+    <textarea id="ex-reference-xml" rows="10" placeholder="&lt;model type=&quot;UML-Klassendiagramm&quot;&gt;...&lt;/model&gt;"></textarea>
+
+    <div class="row">
+      <div>
+        <label for="ex-required-classes">Pflichtklassen (kommagetrennt)</label>
+        <input type="text" id="ex-required-classes" placeholder="Student, Kurs">
+      </div>
+      <div>
+        <label for="ex-required-attributes">Pflichtattribute (kommagetrennt)</label>
+        <input type="text" id="ex-required-attributes" placeholder="matrikelnummer, kurstitel">
+      </div>
+      <div>
+        <label for="ex-passing-score">Bestehensgrenze</label>
+        <input type="number" id="ex-passing-score" value="60" min="0" max="100">
+      </div>
+    </div>
+
+    <label for="ex-code">Zugangscode</label>
+    <input type="password" id="ex-code" placeholder="Zugangscode für Professor-Aktionen">
+
+    <button id="create-btn">Aufgabe erstellen</button>
+    <span id="create-status" class="muted hidden"></span>
+  </section>
+
+  <section class="card">
+    <h2>Bestehende Aufgaben</h2>
+    <ul class="exercise-list" id="exercise-list"></ul>
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='professor.js') }}"></script>
+</body>
+</html>

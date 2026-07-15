@@ -1,0 +1,11 @@
+<model type="UML-Klassendiagramm">
+  <nodes>
+    <node id="1" label="Student" type="class">
+      <attribute name="matrikelnummer" type="int"/>
+    </node>
+    <node id="2" label="kurs" type="class"/>
+  </nodes>
+  <edges>
+    <edge from="1" to="2" type="association" label="belegt"/>
+  </edges>
+</model>

@@ -1,0 +1,11 @@
+un cluster est un groupe contenant des donner simmilaire mais different des donner des autre groupe 
+
+comment focntionne le k mean :
+tout d abord on a plusieur donner non groupe on place deux centroide(plus tars on vera comment determiner le nombre de 
+centroide que l on choisira ) alleatoirement et a ses centroide on va choisir un point s il est plus proche du  dun centroide 
+on l affecte a ce dernier on fait cela pour tout les point 
+ ensuite des que tout les point sont  affecter on deplace les centroide vers la position moyenne des point 
+ de leur groupe et on repete le processus jusqu a ce que les centroide ne bouge plus de maniere significative  
+
+ dans la ziel fonction la fonction interne represente le zuoordnung de chaque cluster a une bestimmte classe 
+ pour chawque cluster nous prenons tous les point de donner qui lui son affecter et calculons leur moyenne
