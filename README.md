@@ -42,3 +42,47 @@ Aufgabe erstellen
 → Semantik prüfen
 → Feedback generieren
 → Ergebnis anzeigen
+```
+
+## Projekt starten
+
+Das Projekt läuft vollständig über Docker – es wird lediglich Docker Desktop benötigt, keine lokale Python- oder MariaDB-Installation.
+
+### Voraussetzungen
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installiert und gestartet
+- Eine `.env`-Datei im Projektordner mit mindestens:
+  ```
+  GROQ_API_KEY=dein_groq_api_key
+  ```
+  (kostenloser API-Key unter [console.groq.com](https://console.groq.com))
+
+### Starten
+
+```bash
+docker compose up --build
+```
+
+Startet drei Container: die Flask-Anwendung, eine eigenständige MariaDB-Datenbank und phpMyAdmin. Ein Healthcheck stellt sicher, dass die Anwendung erst startet, wenn die Datenbank bereit ist.
+
+### Zugriff
+
+| Bereich | Adresse |
+| --- | --- |
+| Studierenden-Seite | http://localhost:5000 |
+| Professoren-Seite | http://localhost:5000/professor |
+| phpMyAdmin (Datenbank-Inspektion) | http://localhost:8081 |
+| MariaDB direkt (z. B. für einen DB-Client) | `localhost:3307` |
+
+**phpMyAdmin-Zugangsdaten:**
+- Server: `db`
+- Benutzer: `root`
+- Passwort: `projekt4_root_pw`
+
+**Zugangscode für die Professoren-Seite** (zum Erstellen von Aufgaben): `prof`
+
+### Beenden
+
+```bash
+docker compose down
+```
